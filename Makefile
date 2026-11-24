@@ -83,17 +83,21 @@ get-rex: ##
 	[ -f ~/.config/rex/init.lua ] && mv --backup=numbered ~/.config/rex/init.lua backups/ || true
 	[ -f ~/.config/rex/workspace.lua ] && mv --backup=numbered ~/.config/rex/workspace.lua backups/ || true
 	[ -f ~/.config/rex/tab_picker.lua ] && mv --backup=numbered ~/.config/rex/tab_picker.lua backups/ || true
+	[ -f ~/.config/rex/open_link.lua ] && mv --backup=numbered ~/.config/rex/open_link.lua backups/ || true
 	cp rex/init.lua ~/.config/rex/init.lua
 	cp rex/workspace.lua ~/.config/rex/
 	cp rex/tab_picker.lua ~/.config/rex/
+	cp rex/open_link.lua ~/.config/rex/
 put-rex: ##
 	cp ~/.config/rex/init.lua rex/init.lua
 	cp ~/.config/rex/workspace.lua rex/
 	cp ~/.config/rex/tab_picker.lua rex/
+	cp ~/.config/rex/open_link.lua rex/
 diff-rex: ##
 	-diff ~/.config/rex/init.lua rex/init.lua
 	-diff ~/.config/rex/workspace.lua rex/workspace.lua
 	-diff ~/.config/rex/tab_picker.lua rex/tab_picker.lua
+	-diff ~/.config/rex/open_link.lua rex/open_link.lua
 
 get-skhd: ##
 	mkdir -p ~/.config/skhd

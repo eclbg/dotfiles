@@ -121,7 +121,14 @@ require("workspace")
 
 -- Intentionally not ported yet:
 -- * Ctrl+\: no previous-pane binding yet.
--- * Prefix+[: Rex currently has no keyboard selection/copy-mode actions.
--- * Prefix+T (floax), resurrect, and tmux-open: no direct action equivalents.
+-- * Prefix+[: no tmux-style prefix+[ keybinding yet; copy mode is entered with
+--   the default keymap (Shift+Cmd+C).
+-- * Prefix+T (floax) and resurrect: no direct action equivalents.
 -- * Ghostty's raw Ctrl+I escape sequence and left-Option-as-Alt setting:
 --   terminal input behavior needs checking separately in Rex.
+
+-- tmux muscle memory: Space also starts a character selection in copy mode.
+rex.bind("copy/space", "pane.copy_mode.select", { mode = "char" })
+
+-- Ctrl+O in copy mode opens the selected link in the browser.
+require("open_link")
