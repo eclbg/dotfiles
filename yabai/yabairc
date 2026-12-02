@@ -45,5 +45,7 @@ yabai -m rule --add app="^CameraController$" manage=off
 yabai -m rule --add app="^Archive Utility$" manage=off
 yabai -m rule --add app="^OpenVPN Connect$" manage=off
 yabai -m rule --add app="^1Password$" manage=off
+yabai -m rule --add app="^Device Hub$" manage=off
+yabai -m rule --add app="^qemu-system" manage=off
 
 echo "yabai configuration loaded.."
